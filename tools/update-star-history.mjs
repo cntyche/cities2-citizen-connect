@@ -22,9 +22,11 @@ const escape = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;
 const points = [[x(start), y(0)], ...timestamps.map((time, index) => [x(time), y(index + 1)]), [x(end), y(count)]];
 const line = points.map(point => point.map(fixed).join(',')).join(' ');
 const area = 'M ' + points.map(point => point.map(fixed).join(' ')).join(' L ') + ' L ' + fixed(x(end)) + ' ' + bottom + ' Z';
-const sameDay = new Date(start).toISOString().slice(0, 10) === new Date(end).toISOString().slice(0, 10);
-const date = time => new Date(time).toISOString().slice(0, 10);
-const label = time => sameDay ? new Date(time).toISOString().slice(11, 16) : date(time);
+const beijingFormatter = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+const beijing = time => Object.fromEntries(beijingFormatter.formatToParts(new Date(time)).map(part => [part.type, part.value]));
+const date = time => { const value = beijing(time); return value.year + '-' + value.month + '-' + value.day; };
+const sameDay = date(start) === date(end);
+const label = time => { const value = beijing(time); return sameDay ? value.hour + ':' + value.minute : date(time); };
 const grid = Array.from({ length: 5 }, (_, index) => {
   const value = maximum * index / 4, position = y(value);
   return '<line x1="' + left + '" y1="' + position + '" x2="' + (left + width) + '" y2="' + position + '" class="grid"/><text x="' + (left - 16) + '" y="' + (position + 4) + '" text-anchor="end" class="label">' + value + '</text>';
@@ -34,7 +36,7 @@ const axis = [0, 0.5, 1].map(fraction => {
   return '<text x="' + x(time) + '" y="397" text-anchor="' + (fraction === 0 ? 'start' : fraction === 1 ? 'end' : 'middle') + '" class="label">' + label(time) + '</text>';
 }).join('\n');
 const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="470" viewBox="0 0 1000 470" role="img" aria-labelledby="title desc">\n' +
-  '<title id="title">Citizen Connect star history</title><desc id="desc">' + escape(repository) + ': ' + count + ' current stars, plotted by their creation times. Updated ' + date(now) + ' UTC.</desc>\n' +
+  '<title id="title">Citizen Connect star history</title><desc id="desc">' + escape(repository) + ': ' + count + ' current stars, plotted by their creation times. Updated ' + date(now) + ' Beijing time (UTC+8).</desc>\n' +
   '<defs><linearGradient id="fill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#65c6a5" stop-opacity=".3"/><stop offset="1" stop-color="#65c6a5" stop-opacity=".025"/></linearGradient></defs>\n' +
   '<style>text{font-family:Segoe UI,Arial,sans-serif}.background{fill:#ffffff;stroke:#dce7e2}.title{fill:#173e35;font-size:23px;font-weight:700}.subtitle,.label,.foot{fill:#6b827a;font-size:12px}.grid{stroke:#e6eee9;stroke-dasharray:4 5}.line{stroke:#268d7b;stroke-width:3;fill:none;stroke-linejoin:round;stroke-linecap:round}.badge{fill:#e6f3ef}.value{fill:#216f5a;font-size:16px;font-weight:700}@media(prefers-color-scheme:dark){.background{fill:#102431;stroke:#2b454b}.title{fill:#e5f3ed}.subtitle,.label,.foot{fill:#94b7aa}.grid{stroke:#2a4148}.badge{fill:#203f3e}.value{fill:#a6e4ce}.line{stroke:#80d5b7}}</style>\n' +
   '<rect x="1" y="1" width="998" height="468" rx="20" class="background"/>\n' +
@@ -42,8 +44,8 @@ const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="470" v
   '<rect x="817" y="32" width="135" height="40" rx="20" class="badge"/><text x="884" y="58" text-anchor="middle" class="value">&#9733; ' + count.toLocaleString('en-US') + (count === 1 ? ' star' : ' stars') + '</text>\n' +
   grid + '\n<path d="' + area + '" fill="url(#fill)"/><polyline points="' + line + '" class="line"/>\n' +
   '<circle cx="' + fixed(x(end)) + '" cy="' + fixed(y(count)) + '" r="5" fill="#268d7b" stroke="#d6f2e6" stroke-width="2"/>\n' + axis +
-  '\n<text x="48" y="442" class="foot">Current stargazers &#183; ' + (sameDay ? date(now) + ' &#183; ' : '') + 'UTC</text><text x="952" y="442" text-anchor="end" class="foot">Updated ' + date(now) + '</text>\n</svg>\n';
+  '\n<text x="48" y="442" class="foot">Current stargazers &#183; ' + (sameDay ? date(now) + ' &#183; ' : '') + 'Beijing time (UTC+8)</text><text x="952" y="442" text-anchor="end" class="foot">Updated ' + date(now) + '</text>\n</svg>\n';
 const output = fileURLToPath(new URL('../docs/assets/star-history.svg', import.meta.url));
 fs.mkdirSync(path.dirname(output), { recursive: true });
 fs.writeFileSync(output, svg);
-console.log('Updated star history for ' + repository + ': ' + count + ' stars.');
+console.log('Updated star history for ' + repository + ': ' + count + (count === 1 ? ' star.' : ' stars.'));

@@ -184,4 +184,4 @@ npm run build:mod
 
 [![市民通星标历史折线图](docs/assets/star-history.svg)](https://github.com/cntyche/cities2-citizen-connect/stargazers)
 
-<sub>根据 GitHub 当前星标的创建时间绘制，新增星标时自动更新；时间为 UTC。</sub>
+<sub>根据 GitHub 当前星标的创建时间绘制，新增星标时自动更新；时间为北京时间（UTC+8）。</sub>

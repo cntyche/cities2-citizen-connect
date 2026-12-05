@@ -184,4 +184,4 @@ Curious about the people in your city? Leave a ⭐ and follow Citizen Connect as
 
 [![Citizen Connect star history line chart](docs/assets/star-history.svg)](https://github.com/cntyche/cities2-citizen-connect/stargazers)
 
-<sub>Built from the creation times of current GitHub stars; refreshed when a new star arrives. Times are UTC.</sub>
+<sub>Built from the creation times of current GitHub stars; refreshed when a new star arrives. Times are Beijing time (UTC+8).</sub>
