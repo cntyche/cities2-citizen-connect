@@ -1,0 +1,13 @@
+{
+  "name": "skyline-daily-reporter",
+  "version": "0.4.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.5.0" },
+  "scripts": {
+    "start": "node backend/server.js",
+    "test": "node --test",
+    "test:mod": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/test-mod-runtime.ps1",
+    "build:mod": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/check-windows-build.ps1"
+  }
+}

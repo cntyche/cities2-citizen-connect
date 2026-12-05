@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","$defs":{"xz":{"type":"array","items":{"type":"number","multipleOf":0.1},"description":"Even-length [x,z,...]; runtime also checks even length. No per-point elevation."},"bezier":{"type":"array","minItems":8,"maxItems":8,"items":{"type":"number","multipleOf":0.1}}}}

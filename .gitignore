@@ -1,0 +1,39 @@
+# Local runtime data and generated build output
+data/
+artifacts/
+mod/obj/
+
+# Local binaries, logs, and alternate build output
+mod/bin/
+*.dll
+*.pdb
+*.exe
+*.log
+node_modules/
+*.db
+*.db-shm
+*.db-wal
+
+# Local secrets
+.env
+.env.*
+ai.env
+!.env.example
+
+# IDE / OS files
+.vs/
+.vscode/
+*.user
+*.suo
+Thumbs.db
+Desktop.ini
+
+# Deprecated or temporary files are moved here instead of deleted
+/回收站/
+.openchamber/
+config/citizen-connect.json
+
+mod/obj/
+
+# Sanitized repository copies for GitHub
+/github-export/

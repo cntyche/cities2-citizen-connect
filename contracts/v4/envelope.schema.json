@@ -1,0 +1,15 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema", "$id":"citizen-connect/v4/envelope", "title":"Citizen Connect v4 Capture", "type":"object",
+  "required":["schemaVersion","messageId","captureId","cityKey","timelineId","sessionId","kind","gameDate","gameTime","frameStart","frameEnd","partIndex","partCount","collectedAtUtc","objects","relations","metrics","quality"],
+  "properties": {
+    "schemaVersion":{"const":4},
+    "messageId":{"$ref":"#/$defs/id"},"captureId":{"$ref":"#/$defs/id"},"cityKey":{"$ref":"#/$defs/id"},"timelineId":{"$ref":"#/$defs/id"},"sessionId":{"$ref":"#/$defs/id"},
+    "kind":{"enum":["city","population","entity_directory","company","district","building","road","grid","citizen_context","names","events","read_response"]},
+    "gameDate":{"type":"string","format":"date"},"gameTime":{"type":"string","pattern":"^\\d{2}:\\d{2}:\\d{2}$"},"collectedAtUtc":{"type":"string","format":"date-time","pattern":"Z$"},
+    "partIndex":{"type":"integer","minimum":0},"partCount":{"type":"integer","minimum":1,"maximum":100000},"frameStart":{"type":"integer","minimum":0},"frameEnd":{"type":"integer","minimum":0},
+    "objects":{"type":"array","maxItems":5000,"items":{"$ref":"entity.schema.json"}},
+    "relations":{"type":"array","maxItems":5000,"items":{"type":"object","required":["fromSubjectId","toSubjectId","relationType"],"properties":{"relationType":{"enum":["household_member","lives_at","rents","works_for","works_at","studies_at","located_in","address_on","mentioned_in"]},"observedFrame":{"type":"integer","minimum":0}}}},
+    "metrics":{"type":"array","maxItems":5000,"items":{"$ref":"metric.schema.json"}},"quality":{"type":"object"},
+    "tenancy":{"type":"array","maxItems":5000,"items":{"$ref":"tenancy.schema.json"}}
+  }, "$defs":{"id":{"type":"string","pattern":"^[a-zA-Z0-9_.:-]{1,180}$"}}
+}

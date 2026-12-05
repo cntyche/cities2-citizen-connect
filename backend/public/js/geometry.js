@@ -1,0 +1,3 @@
+// v3 point objects and v4/v6 [x,z,...] use the same canvas drawing path.
+export function decodePoints(value){if(!Array.isArray(value))return[];if(value.length&&typeof value[0]==='number'){const points=[];for(let i=0;i+1<value.length;i+=2)if(Number.isFinite(value[i])&&Number.isFinite(value[i+1]))points.push({x:value[i],z:value[i+1]});return points;}return value.filter(point=>point&&Number.isFinite(point.x)&&Number.isFinite(point.z));}
+export function decodeFeature(feature){const data={...feature.data};if(data.footprint)data.footprint=decodePoints(data.footprint);if(data.geometry)data.geometry=feature.kind==='road'?data.geometry.map(decodePoints):decodePoints(data.geometry);return{...feature,data};}

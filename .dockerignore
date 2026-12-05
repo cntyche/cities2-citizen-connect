@@ -1,0 +1,19 @@
+.git
+.gitignore
+data
+artifacts
+node_modules
+回收站
+*.db
+*.db-shm
+*.db-wal
+Dockerfile*
+docker-compose*.yml
+
+# Local credentials and machine-specific settings
+.env
+.env.*
+ai.env
+ai.env.*
+config/citizen-connect.json
+github-export

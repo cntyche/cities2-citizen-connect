@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#122330"><meta name="description" content="市民通：市长的城市信息、居民生活与发展观察工作台">
+  <title>市民通 · 城市生活，在此相连</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="manifest" href="/manifest.webmanifest"><link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a href="/" class="brand"><span class="brand-mark">市</span><span>市民通<small>连接每一份城市生活</small></span></a>
+    <p class="nav-label">城市生活 · 市长视角</p>
+    <nav id="navigation" aria-label="主要导航"></nav>
+    <div class="sidebar-foot"><span class="status-dot" id="status-dot"></span><span id="connection">正在连接后端</span><small id="backend-version">天际线日报社</small></div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar">
+      <div class="selectors"><label>城市<select id="city-select" aria-label="城市"><option>等待城市数据</option></select></label><label>时间线<select id="timeline-select" aria-label="时间线"><option>尚无会话</option></select></label><label>观测帧<input id="as-of" type="number" min="0" placeholder="当前状态" aria-label="历史观测帧"></label></div>
+      <form id="global-search" role="search"><input id="search-input" placeholder="搜索市民、建筑、地点" aria-label="搜索"><button aria-label="搜索" type="submit">⌕</button></form><button id="refresh" class="icon-button" title="刷新当前页面">↻</button><span class="mayor-avatar">市长</span>
+    </header>
+    <main id="main"><div id="notice" role="status"></div><div id="page" aria-live="polite"><div class="empty"><span class="empty-icon">◌</span><h1>正在打开城市工作台</h1><p>正在读取本机后端和最后有效观测。</p></div></div></main>
+    <footer><span>市民通 · 连接每一份城市生活</span><span>本地只读采集 · 游戏坐标 · 事实可追溯</span></footer>
+  </div>
+  <div id="toast" role="status" hidden></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

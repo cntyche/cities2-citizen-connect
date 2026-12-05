@@ -1,0 +1,10 @@
+export const kinds = Object.freeze({ citizen: 1, household: 2, company: 3, building: 4, road: 5, district: 6, transport: 7 });
+export const kindNames = Object.freeze(Object.fromEntries(Object.entries(kinds).map(([name, code]) => [code, name])));
+export const relations = Object.freeze({ household_member: 1, lives_at: 2, rents: 3, works_for: 4, works_at: 5, studies_at: 6, located_in: 7, address_on: 8, mentioned_in: 9 });
+export const relationNames = Object.freeze(Object.fromEntries(Object.entries(relations).map(([name, code]) => [code, name])));
+export const availability = Object.freeze({ available: 1, missing: 2, unsupported: 3, invalid: 4, stale: 5, partial: 6 });
+export const availabilityNames = Object.freeze(Object.fromEntries(Object.entries(availability).map(([name, code]) => [code, name])));
+export const codeForKind = kind => kinds[kind] || null;
+export const nameForKind = code => kindNames[code] || code;
+export const codeForRelation = relation => relations[relation] || null;
+export const nameForRelation = code => relationNames[code] || code;
