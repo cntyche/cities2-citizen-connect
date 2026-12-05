@@ -5,9 +5,17 @@
 <h1 align="center">市民通 · Citizen Connect</h1>
 
 <p align="center">
-  <strong>让城市里的每一次变化，都有迹可循。</strong><br />
-  为《都市：天际线 II》打造的本地城市信息应用。
+  <strong>你的城市有十万人。你认识其中的谁？</strong><br />
+  从一条微谈，走进一个家庭，再看懂整座城市。
 </p>
+
+你刚规划好一片新区，人口在涨，账面也好看。这时，一条关于房租的微谈让你停住了。
+
+**发帖的人住在哪？他和谁组成了家庭？那栋楼里，还有怎样的生活？**
+
+在市民通里，沿着这条微谈点下去：看看作者的档案，找到他的家人、住所和工作单位；再把地图、租金记录与城市日报放在一起，看看这段日常背后的城市变化。
+
+**市民通是《都市：天际线 II》的本地城市生活观察站。** 只读 Mod 把游戏中的观测送到本地网页，让市民、家庭、建筑和城市指标连在一起。你负责建城，也可以停下来，认识住在里面的人。
 
 <p align="center">
   <img src="docs/assets/stack.svg" width="640" alt="Node.js 22.5+ · SQLite WAL · Collector 0.5.0 · Protocol v4 · Optional AI" />
@@ -26,8 +34,6 @@
 </p>
 
 ---
-
-市民通把城市指标、微谈、居民档案、建筑经营和地图组织在同一个网页中。游戏内 Mod 只读采集，本地后端保留观测记录；你可以顺着一条微谈找到市民，查看其家庭、住所和工作单位，再回到城市整体的变化。
 
 > **开发版本** · Backend **0.4.0** / Collector **0.5.0** / 采集协议 **v4**。界面以中文为主。采集按游戏时间分批执行，页面展示最近观测及其数据质量；实际游戏兼容性与采集开销需要在目标环境验证。
 
@@ -171,3 +177,11 @@ npm run build:mod
   <strong>从城市的数字，走进城市的日常。</strong><br />
   <sub>Citizen Connect · Skyline Daily · Cities: Skylines II</sub>
 </p>
+
+## 星标历史
+
+如果你也想认识自己城市里的居民，欢迎点亮一颗 ⭐，一起看市民通慢慢长大。
+
+[![市民通星标历史折线图](docs/assets/star-history.svg)](https://github.com/cntyche/cities2-citizen-connect/stargazers)
+
+<sub>根据 GitHub 当前星标的创建时间绘制，新增星标时自动更新；时间为 UTC。</sub>

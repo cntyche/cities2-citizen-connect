@@ -5,9 +5,17 @@
 <h1 align="center">Citizen Connect · 市民通</h1>
 
 <p align="center">
-  <strong>Follow the people, places, and changes behind your city.</strong><br />
-  A local city companion for Cities: Skylines II.
+  <strong>A hundred thousand citizens. How many do you know?</strong><br />
+  Start with one post. Meet a household. See your city differently.
 </p>
+
+You've just zoned a new neighborhood. Population is climbing. The budget looks good. Then a Chirper post about rent makes you pause.
+
+**Where does this person live? Who shares their home? What's life like in that building?**
+
+In Citizen Connect, follow the post. Open the author's profile, meet their household, and find their home and workplace. Put the map, rent observations, and daily city reports side by side, and explore the changes around that everyday story.
+
+**Citizen Connect is a local window into everyday life in Cities: Skylines II.** A read-only mod sends game observations to a local web app, connecting residents, households, buildings, and city metrics. Build your city, then take a moment to meet the people who live there.
 
 <p align="center">
   <img src="docs/assets/stack.svg" width="640" alt="Node.js 22.5+ · SQLite WAL · Collector 0.5.0 · Protocol v4 · Optional AI" />
@@ -26,8 +34,6 @@
 </p>
 
 ---
-
-Citizen Connect brings city metrics, Chirper posts, resident profiles, building businesses, and maps into one web app. A read-only game mod collects observations while a local backend preserves their history. Follow a post to its author, explore their household, home, and workplace, and connect everyday city life to the bigger picture.
 
 > **Development build** · Backend **0.4.0** / Collector **0.5.0** / Capture protocol **v4**. The application interface is primarily Chinese. Collection runs in batches on the game clock; pages show the latest observations and their quality. Game compatibility and collection overhead require validation in your environment.
 
@@ -171,3 +177,11 @@ Include reproduction steps and relevant test results with changes. For collector
   <strong>From city statistics to everyday city life.</strong><br />
   <sub>Citizen Connect · Skyline Daily · Cities: Skylines II</sub>
 </p>
+
+## Star history
+
+Curious about the people in your city? Leave a ⭐ and follow Citizen Connect as it grows.
+
+[![Citizen Connect star history line chart](docs/assets/star-history.svg)](https://github.com/cntyche/cities2-citizen-connect/stargazers)
+
+<sub>Built from the creation times of current GitHub stars; refreshed when a new star arrives. Times are UTC.</sub>

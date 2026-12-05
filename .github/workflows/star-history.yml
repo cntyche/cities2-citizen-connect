@@ -1,0 +1,44 @@
+name: Update star history
+
+on:
+  watch:
+    types: [started]
+  public:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - tools/update-star-history.mjs
+      - .github/workflows/star-history.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: star-history
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+      - name: Draw chart from GitHub stars
+        run: node tools/update-star-history.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Commit chart changes
+        shell: bash
+        run: |
+          if git diff --quiet -- docs/assets/star-history.svg; then
+            exit 0
+          fi
+          git add docs/assets/star-history.svg
+          git -c user.name='Citizen Connect Automation' -c user.email='automation@example.invalid' commit -m 'docs: refresh star history'
+          git push
