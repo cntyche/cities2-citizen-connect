@@ -10,7 +10,7 @@
 <line x1="82" y1="242" x2="918" y2="242" class="grid"/><text x="66" y="246" text-anchor="end" class="label">2</text>
 <line x1="82" y1="181" x2="918" y2="181" class="grid"/><text x="66" y="185" text-anchor="end" class="label">3</text>
 <line x1="82" y1="120" x2="918" y2="120" class="grid"/><text x="66" y="124" text-anchor="end" class="label">4</text>
-<path d="M 82.00 364.00 L 379.25 303.00 L 918.00 303.00 L 918.00 364 Z" fill="url(#fill)"/><polyline points="82.00,364.00 379.25,303.00 918.00,303.00" class="line"/>
+<path d="M 82.00 364.00 L 375.74 303.00 L 918.00 303.00 L 918.00 364 Z" fill="url(#fill)"/><polyline points="82.00,364.00 375.74,303.00 918.00,303.00" class="line"/>
 <circle cx="918.00" cy="303.00" r="5" fill="#268d7b" stroke="#d6f2e6" stroke-width="2"/>
 <text x="82" y="397" text-anchor="start" class="label">21:05</text>
 <text x="500" y="397" text-anchor="middle" class="label">21:14</text>
